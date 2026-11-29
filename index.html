@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A J P. ALVERO</title>
+  <style>
+    :root {
+      --page-bg: #ffffff;
+      --navy-card: #0a192f;
+      --navy-hover: #172a46;
+      --text-white: #ffffff;
+      --text-muted: #cbd5e1;
+      --accent-blue: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--page-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 20px 40px;
+    }
+
+    /* Main Navy Blue Card */
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--navy-card);
+      color: var(--text-white);
+      border-radius: 28px;
+      padding: 90px 36px 32px;
+      box-shadow: 0 20px 45px rgba(10, 25, 47, 0.22);
+      text-align: center;
+    }
+
+    /* Overlapping Profile Photo with White Border */
+    .avatar-container {
+      position: absolute;
+      top: -72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      background-color: var(--page-bg);
+      padding: 6px; /* Creates the white border ring */
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background-color: #1e293b;
+    }
+
+    /* Name & Bio */
+    .profile-name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .profile-bio {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    /* Action Buttons Row */
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      padding: 11px 22px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-white);
+      border: 2px solid var(--text-white);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text-white);
+      color: var(--navy-card);
+    }
+
+    .btn-solid {
+      background-color: var(--text-white);
+      color: var(--navy-card);
+      border: 2px solid var(--text-white);
+    }
+
+    .btn-solid:hover {
+      background-color: #e2e8f0;
+      border-color: #e2e8f0;
+    }
+
+    /* Bulleted External Links List */
+    .links-wrapper {
+      text-align: left;
+      max-width: 300px;
+      margin: 0 auto 38px;
+    }
+
+    .links-list {
+      list-style-type: disc;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .links-list li::marker {
+      color: var(--accent-blue);
+      font-size: 1.15rem;
+    }
+
+    .links-list a {
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .links-list a:hover {
+      color: var(--accent-blue);
+      transform: translateX(4px);
+    }
+
+    /* Footer Copyright */
+    .card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 18px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Responsive Mobile Adjustments */
+    @media (max-width: 440px) {
+      .profile-card {
+        padding: 82px 24px 28px;
+      }
+      .action-buttons {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="profile-card">
+    <!-- Overlapping Profile Photo -->
+    <div class="avatar-container">
+      <img 
+        src="https://placeholder.com" 
+        alt="A J P. ALVERO Profile Photo" 
+        class="avatar-img" 
+        id="profile-photo"
+      />
+    </div>
+
+    <!-- Header Info -->
+    <h1 class="profile-name" id="profile-name">A J P. ALVERO</h1>
+    <p class="profile-bio" id="profile-bio">"BIO"</p>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <a href="#blog" class="btn btn-outline" id="official-blog-btn">Official Blog</a>
+      <a 
+        href="https://facebook.com" 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="btn btn-solid" 
+        id="follow-fb-btn"
+      >
+        Follow
+      </a>
+    </div>
+
+    <!-- External Links List -->
+    <div class="links-wrapper">
+      <ul class="links-list" id="external-links">
+        <!-- Populated dynamically via JavaScript -->
+      </ul>
+    </div>
+
+    <!-- Copyright Footer -->
+    <footer class="card-footer">
+      &copy; COPYRIGHT 1985 - 2026. ALL RIGHT RESERVED
+    </footer>
+  </main>
+
+  <script>
+    // Edit these details to customize your profile card
+    const profileConfig = {
+      name: "A J P. ALVERO",
+      bio: '"Welcome to my official space on the web."',
+      photoUrl: "https://unsplash.com",
+      officialBlogUrl: "https://rjalvero.blogspot.com",
+      facebookPageUrl: "https://facebook.com/jayorvela",
+      links: [
+        { label: "Github", url: "https://example.com" },
+        { label: "Strings", url: "https://strings.base44.app" },
+        { label: "Bookidnon", url: "https://bookidnon.base44.app" },
+        { label: "Cookiez labs", url: "https://cookiezlabs.base44.app" },
+        { label: "Tiktok", url: "https://example.com" }
+      ]
+    };
+
+    // Apply data to DOM
+    document.getElementById("profile-name").textContent = profileConfig.name;
+    document.getElementById("profile-bio").textContent = profileConfig.bio;
+    document.getElementById("profile-photo").src = profileConfig.photoUrl;
+    document.getElementById("official-blog-btn").href = profileConfig.officialBlogUrl;
+    document.getElementById("follow-fb-btn").href = profileConfig.facebookPageUrl;
+
+    const linksList = document.getElementById("external-links");
+    profileConfig.links.forEach(item => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.textContent = item.label;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      linksList.appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
