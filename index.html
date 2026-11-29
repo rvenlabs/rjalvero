@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile & Contact Card</title>
+  <style>
+    :root {
+      --royal-blue: #1e40af;
+      --royal-blue-light: #3b82f6;
+      --card-bg: #ffffff;
+      --inactive-tab-bg: #dbeafe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      /* Royal blue and white gradient background */
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 45%, #eff6ff 85%, #ffffff 100%);
+      color: var(--text-main);
+    }
+
+    .folder-wrapper {
+      width: 100%;
+      max-width: 580px;
+    }
+
+    /* Folder Tabs Header */
+    .folder-tabs {
+      display: flex;
+      align-items: flex-end;
+      padding-left: 4px;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      background-color: var(--inactive-tab-bg);
+      color: var(--royal-blue);
+      border-radius: 12px 12px 0 0;
+      margin-right: 6px;
+      transition: all 0.25s ease;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Slanted right edge to mimic the folder tab in your sketch */
+    .tab-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -12px;
+      width: 24px;
+      height: 100%;
+      background: inherit;
+      transform: skewX(20deg);
+      border-radius: 0 8px 0 0;
+      z-index: 0;
+    }
+
+    .tab-btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background-color: #bfdbfe;
+    }
+
+    .tab-btn.active {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      padding-top: 15px;
+      z-index: 2;
+    }
+
+    /* Folder Body Card */
+    .folder-body {
+      background-color: var(--card-bg);
+      border-radius: 0 16px 16px 16px;
+      padding: 36px 32px 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile Header Section */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      border: 3px solid var(--royal-blue);
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #e2e8f0;
+    }
+
+    .profile-info h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .profile-info .bio {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .follow-btn {
+      padding: 8px 22px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 6px;
+      border: 2px solid var(--royal-blue);
+      background-color: var(--royal-blue);
+      color: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .follow-btn:hover {
+      background-color: #1e3a8a;
+    }
+
+    .follow-btn.following {
+      background-color: #ffffff;
+      color: var(--royal-blue);
+    }
+
+    /* External Links List */
+    .links-list {
+      list-style-type: disc;
+      padding-left: 24px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .links-list li::marker {
+      color: var(--royal-blue);
+      font-size: 1.1rem;
+    }
+
+    .links-list a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s ease, padding-left 0.2s ease;
+      display: inline-block;
+    }
+
+    .links-list a:hover {
+      color: var(--royal-blue);
+      padding-left: 4px;
+    }
+
+    /* Contact Tab Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--royal-blue);
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      padding: 10px 24px;
+      background-color: var(--royal-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: #1e3a8a;
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: #15803d;
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Footer Copyright */
+    .folder-footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .folder-body {
+        padding: 28px 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="folder-wrapper">
+    <!-- Folder Tabs -->
+    <div class="folder-tabs" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-target="profile-panel">
+        <span>Profile</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-target="contact-panel">
+        <span>Contact</span>
+      </button>
+    </div>
+
+    <!-- Folder Content -->
+    <main class="folder-body">
+      
+      <!-- PROFILE TAB PANEL -->
+      <section id="profile-panel" class="tab-panel active" role="tabpanel">
+        <div class="profile-header">
+          <img 
+            src="https://placeholder.com" 
+            alt="Profile Photo" 
+            class="avatar" 
+            id="profile-photo"
+          />
+          <div class="profile-info">
+            <h1 id="profile-name">Alex Rivera</h1>
+            <p class="bio" id="profile-bio">"Full-Stack Web Developer & Digital Creator"</p>
+            <button type="button" class="follow-btn" id="follow-btn">Follow</button>
+          </div>
+        </div>
+
+        <ul class="links-list" id="external-links">
+          <!-- Populated dynamically via JavaScript -->
+        </ul>
+      </section>
+
+      <!-- CONTACT TAB PANEL -->
+      <section id="contact-panel" class="tab-panel" role="tabpanel">
+        <h2 style="margin-bottom: 8px; font-size: 1.35rem;">Get in Touch</h2>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+          Send a direct message and I'll get back to you shortly.
+        </p>
+        <form class="contact-form" id="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea rows="4" placeholder="Your Message" required></textarea>
+          <button type="submit" class="submit-btn">Send Message</button>
+          <p class="form-status" id="form-status">Message sent successfully!</p>
+        </form>
+      </section>
+
+      <!-- COPYRIGHT FOOTER -->
+      <footer class="folder-footer">
+        &copy; COPYRIGHT 1995 - 2026 . ALL RIGHTS RESERVED
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // 1. Dynamic Profile Data (Edit these values to customize)
+    const profileData = {
+      name: "AJ P. ALVERO",
+      bio: '"Building clean, modern web experiences."',
+      photoUrl: "https://unsplash.com",
+      links: [
+        { label: "Personal Portfolio Website", url: "https://example.com" },
+        { label: "GitHub Repositories", url: "https://github.com" },
+        { label: "LinkedIn Profile", url: "https://linkedin.com" },
+        { label: "X / Twitter Feed", url: "https://x.com" },
+        { label: "YouTube Tech Channel", url: "https://youtube.com" },
+        { label: "Read My Developer Blog", url: "https://example.com" }
+      ]
+    };
+
+    // Render Profile Info & Links
+    document.getElementById("profile-name").textContent = profileData.name;
+    document.getElementById("profile-bio").textContent = profileData.bio;
+    document.getElementById("profile-photo").src = profileData.photoUrl;
+
+    const linksContainer = document.getElementById("external-links");
+    profileData.links.forEach(link => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = link.url;
+      a.textContent = link.label;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.appendChild(a);
+      linksContainer.appendChild(li);
+    });
+
+    // 2. Folder Tab Switching Logic
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        // Reset active states
+        tabButtons.forEach(btn => {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-selected", "false");
+        });
+tabPanels.forEach(panel => panel.classList.remove("active"));
+// Activate clicked tab
+button.classList.add("active");
+button.setAttribute("aria-selected", "true");
+const targetPanel = document.getElementById(button.dataset.target);
+targetPanel.classList.add("active");
+});
+});
+// 3. Interactive Follow Button Toggle
+const followBtn = document.getElementById("follow-btn");
+let isFollowing = false;
+followBtn.addEventListener("click", () => {
+isFollowing = !isFollowing;
+followBtn.textContent = isFollowing ? "Following" : "Follow";
+followBtn.classList.toggle("following", isFollowing);
+});
+// 4. Interactive Contact Form Handler
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+contactForm.addEventListener("submit", (e) => {
+e.preventDefault();
+formStatus.style.display = "block";
+contactForm.reset();
+setTimeout(() => {
+formStatus.style.display = "none";
+}, 4000);
+});
